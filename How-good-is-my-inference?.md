@@ -1,4 +1,4 @@
-Sadly, there isn't an agreed way to decide whether an inferred treee sequence is any good! One helpful thing that you can do is to view the tree sequence in [tsqc](https://github.com/tskit-dev/tsqc).
+Sadly, there isn't an agreed way to decide whether an inferred tree sequence is any good! One helpful thing that you can do is to view the tree sequence in [tsqc](https://github.com/tskit-dev/tsqc).
 
 Another possibility, which primarily tests the accuracy of topological reconstruction, is to perform leave-N-out imputation. That is, leave out some variant data, infer a tree sequence, and see how well it predicts the left-out data. Here's an example. 
 
