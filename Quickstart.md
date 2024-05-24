@@ -18,32 +18,32 @@ the final three steps can be run in a single command using {func}`tsinfer.infer`
 from bio2zarr import vcf2zarr
 import tsinfer
 
-# == Convert to a zarr representation of the VCF ==
+# == 1. Convert to a zarr representation of the VCF ==
 # Note that the CLI is often preferable, and you may wish to split this into
 # "explode" and "encode" steps, see XXXX
 vcf2zarr.convert(["demo.vcf.gz"], "demo.vcz")  # CLI: `vcf2zarr convert demo.vcf.gz demo.vcz`
 
-# == Make the zarr data into a VariantData object for tsinfer input ==
+# == 2. Make the zarr data into a VariantData object for tsinfer input ==
 # Assumes you have the ancestral allele embedded in the vcf AA field, but an alternative
 # source of ancestral alleles can be provided. Completely omitting sites or samples from
 # the final tree seq is also possible, e.g. to omit low quality sites (QUAL below 20):
 # tsinfer.VariantData("demo.vcz", variant_mask=zarr.load("demo.vcz")["variant_quality"] < 20, ...)
 vdata = tsinfer.VariantData("demo.vcz", variant_ancestral_allele="variant_AA")
 
-# == First tsinfer step: usually fast but memory intensive ==
+# == 3. First tsinfer step: usually fast but memory intensive ==
 # Useful options:
 #  path="demo.ancestors" will save the generated ancestors to file for further use.
 #  exclude_positions=[X, Y] will not use those sites for inference (e.g. if uncertain
 #  quality), but they *will* be output in the final tree seq (unlike variant_mask above)
 ancestors = tsinfer.generate_ancestors(vdata)  # CLI: `tsinfer ga demo.vcz` see https://github.com/tskit-dev/tsinfer/issues/925
 
-# == Second tsinfer step: can be slow ==
+# == 4. Second tsinfer step: can be slow ==
 # If ancestors in the prev step are very long at old times, consider reducing them via
 #  ancestors = ancestors.truncate_ancestors(b1, b2), see the advanced tutorial
 anc_ts = tsinfer.match_ancestors(vdata, ancestors)  # CLI: 
 # NB: you can save the intermediate ancestors tree sequence using anc_ts.dump()
 
-# == Third tsinfer step: slow but easy to parallelise ==
+# == 5. Third tsinfer step: slow but easy to parallelise ==
 # You may wish to consider using the `mismatch_ratio` option to account for
 # sequencing errors, hypermutable sites, or recurrent mutations, see the tutorial
 final_ts = tsinfer.match_samples(vdata, anc_ts)  # CLI: 
@@ -63,6 +63,7 @@ genealogy
 ```{code-cell}
 import tsdate
 
+== 6. Preprocess and date the inferred tree sequence ==
 processed_ts = tsdate.preprocess_ts(final_ts)  # CLI: XXX
 dated_ts = tsdate.date(processed_ts, mutation_rate=1e-8)  # CLI: YYY
 ```
@@ -77,6 +78,8 @@ in the first step of _tsinfer_. This means the accuracy of the inferred genealog
 improved by carrying out one or more additional rounds of _tsinfer_ -> _tsdate_ inference:
 
 ```{code-cell}
+== 7. Iteratively refine the inference ==
+
 positions, sites_time = tsdate.util.mut_node_time_from_ts(dated_ts)
 # line below only needed if variant_mask previously used when making vdata
 sites_time = vdata.pad_variants_array(positions, sites_time, fill=np.nan)
