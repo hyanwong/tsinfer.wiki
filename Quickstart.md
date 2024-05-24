@@ -11,7 +11,7 @@ in the comments below
 
 ## Initial inference
 
-The following 5 step will generate a tree sequence from a VCF. For brevity but less flexibility,
+The following 5 steps will generate a tree sequence from a VCF. For brevity but less flexibility,
 the final three steps can be run in a single command using {func}`tsinfer.infer`.
 
 ```{code-cell}
