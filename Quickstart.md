@@ -54,8 +54,7 @@ display(final_ts)
 
 ### CLI
 
-Here are the command-line equivalents of the steps above. The vcf2zarr stage has been split into 2 steps as recommended [in the docs](https://sgkit-dev.github.io/bio2zarr/vcf2zarr/overview.html). For very large inferences, you may wish to use
-the [snakemake pipeline](https://github.com/benjeffery/tsinfer-snakemake) (see /advanced_tutorial#snakemake).
+Here are the command-line equivalents of the steps above. The vcf2zarr stage has been split into 2 steps as recommended [in the docs](https://sgkit-dev.github.io/bio2zarr/vcf2zarr/overview.html).
 
 
 ```bash
@@ -70,6 +69,9 @@ tsinfer match-samples demo.vcz  # saves to demo.trees
 To parallelise the vcf2zarr steps you may wish to explore the `--worker-processes`
 option, or even [split over partitions](https://sgkit-dev.github.io/bio2zarr/vcfpartition/overview.html).
 To parallelise the tsinfer steps you may wish to investigate the `--progress` and `--num_threads` options.
+
+For very large inferences, you may wish to use
+the [snakemake pipeline](https://github.com/benjeffery/tsinfer-snakemake) (see /advanced_tutorial#snakemake).
 
 ## Dating
 
