@@ -46,7 +46,11 @@ anc_ts = tsinfer.match_ancestors(vdata, ancestors)  # CLI:
 # == 5. Third tsinfer step: slow but easy to parallelise ==
 # You may wish to consider using the `mismatch_ratio` option to account for
 # sequencing errors, hypermutable sites, or recurrent mutations, see the tutorial
-final_ts = tsinfer.match_samples(vdata, anc_ts)  # CLI: 
+final_ts = tsinfer.match_samples(vdata, anc_ts)  # CLI:
+```
+
+```
+display(final_ts)
 ```
 
 ## Dating
