@@ -34,18 +34,18 @@ vdata = tsinfer.VariantData("demo.vcz", variant_ancestral_allele="variant_AA")
 #  path="demo.ancestors" will save the generated ancestors to file for further use.
 #  exclude_positions=[X, Y] will not use those sites for inference (e.g. if uncertain
 #  quality), but they *will* be output in the final tree seq (unlike variant_mask above)
-ancestors = tsinfer.generate_ancestors(vdata)  # CLI: `tsinfer ga demo.vcz` see https://github.com/tskit-dev/tsinfer/issues/925
+ancestors = tsinfer.generate_ancestors(vdata)
 
 # == 4. Second tsinfer step: can be slow ==
 # If ancestors in the prev step are very long at old times, consider reducing them via
 #  ancestors = ancestors.truncate_ancestors(b1, b2), see the advanced tutorial
 # NB: you can save the intermediate ancestors tree sequence using anc_ts.dump()
-anc_ts = tsinfer.match_ancestors(vdata, ancestors)  # CLI: 
+anc_ts = tsinfer.match_ancestors(vdata, ancestors)
 
 # == 5. Third tsinfer step: slow but easy to parallelise ==
 # You may wish to consider using the `mismatch_ratio` option to account for
 # sequencing errors, hypermutable sites, or recurrent mutations, see the tutorial
-final_ts = tsinfer.match_samples(vdata, anc_ts)  # CLI:
+final_ts = tsinfer.match_samples(vdata, anc_ts)
 ```
 
 ```
@@ -88,8 +88,15 @@ genealogy
 import tsdate
 
 == 6. Preprocess and date the inferred tree sequence ==
-processed_ts = tsdate.preprocess_ts(final_ts)  # CLI: XXX
-dated_ts = tsdate.date(processed_ts, mutation_rate=1e-8)  # CLI: YYY
+processed_ts = tsdate.preprocess_ts(final_ts)  # should include split_disjoint_nodes
+dated_ts = tsdate.date(processed_ts, mutation_rate=1e-8)  # should default here to variational_gamma
+```
+
+### CLI version
+
+```bash
+tsdate preprocess_ts demo.trees demo_processed.trees
+tsdate date -m 1e-8 demo_processed.trees dated.trees
 ```
 
 ## Iterative inference improvement
