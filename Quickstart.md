@@ -40,8 +40,8 @@ ancestors = tsinfer.generate_ancestors(vdata)  # CLI: `tsinfer ga demo.vcz` see 
 # == 4. Second tsinfer step: can be slow ==
 # If ancestors in the prev step are very long at old times, consider reducing them via
 #  ancestors = ancestors.truncate_ancestors(b1, b2), see the advanced tutorial
-anc_ts = tsinfer.match_ancestors(vdata, ancestors)  # CLI: 
 # NB: you can save the intermediate ancestors tree sequence using anc_ts.dump()
+anc_ts = tsinfer.match_ancestors(vdata, ancestors)  # CLI: 
 
 # == 5. Third tsinfer step: slow but easy to parallelise ==
 # You may wish to consider using the `mismatch_ratio` option to account for
