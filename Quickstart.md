@@ -5,8 +5,7 @@ available in the current directory.
 
 :::{note} For convenience, the examples below use the python API of the various tools. For larger
 inferences the command-line interfaces (CLI) are often more appropriate, and can e.g. give
-progress bar outputs to let you know how long to expect for each step. CLI equivalents are noted
-in the comments below
+progress bar outputs to let you know how long to expect for each step. See [CLI] below
 :::
 
 ## Initial inference
@@ -21,7 +20,7 @@ import tsinfer
 # == 1. Convert to a zarr representation of the VCF ==
 # Note that the CLI is often preferable, and you may wish to split this into
 # "explode" and "encode" steps, see XXXX
-vcf2zarr.convert(["demo.vcf.gz"], "demo.vcz")  # CLI: `vcf2zarr convert demo.vcf.gz demo.vcz`
+vcf2zarr.convert(["demo.vcf.gz"], "demo.vcz")
 
 # == 2. Make the zarr data into a VariantData object for tsinfer input ==
 # Assumes you have the ancestral allele embedded in the vcf AA field, but an alternative
@@ -52,6 +51,23 @@ final_ts = tsinfer.match_samples(vdata, anc_ts)  # CLI:
 ```
 display(final_ts)
 ```
+
+### CLI
+
+Here are the command-line equivalents of the steps above:
+
+```bash
+vcf2zarr explode demo.vcf.gz /tmp/demo.exploded
+vcf2zarr encode /tmp/demo.exploded demo.vcz
+# Here: how can I specify the ancestral state via a simple CLI command???
+tsinfer generate-ancestors demo.vcz  # saves to demo.ancestors
+tsinfer match-ancestors demo.vcz  # saves to demo.ancestors.trees
+tsinfer match-samples demo.vcz  # saves to demo.trees
+```
+
+To parallelise the vcf2zarr steps you may wish to explore the `--worker-processes`
+option, or even [split over partitions](https://sgkit-dev.github.io/bio2zarr/vcfpartition/overview.html).
+To parallelise the tsinfer steps you may wish to investigate the `--progress` and `--num_threads` options.
 
 ## Dating
 
