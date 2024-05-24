@@ -54,7 +54,9 @@ display(final_ts)
 
 ### CLI
 
-Here are the command-line equivalents of the steps above:
+Here are the command-line equivalents of the steps above. The vcf2zarr stage has been split into 2 steps as recommended [in the docs](https://sgkit-dev.github.io/bio2zarr/vcf2zarr/overview.html). For very large inferences, you may wish to use
+the [snakemake pipeline](https://github.com/benjeffery/tsinfer-snakemake) (see /advanced_tutorial#snakemake).
+
 
 ```bash
 vcf2zarr explode demo.vcf.gz /tmp/demo.exploded
